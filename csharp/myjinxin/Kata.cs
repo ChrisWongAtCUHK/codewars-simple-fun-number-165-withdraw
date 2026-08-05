@@ -17,8 +17,8 @@
           continue;
         }
 
-        // handle x30
-        if (i == 1 && n % notes[1] == 30)
+        // handle x10 and x30
+        if (i == 1 && (n % notes[i] == 10 || n % notes[i] == 30))
         {
           result[i] = 1;
           n -= notes[i];
@@ -28,8 +28,8 @@
         result[i] = n / notes[i];
         n %= notes[i];
 
-        // handle x30
-        if (i == 0 && n % notes[1] == 30)
+        // handle x10 and x30
+        if (i == 0 && (n % notes[i + 1] == 10 || n % notes[i + 1] == 30) && n % notes[i] != 60 && n % notes[i] != 80)
         {
           result[i]--;
           n += notes[i];
