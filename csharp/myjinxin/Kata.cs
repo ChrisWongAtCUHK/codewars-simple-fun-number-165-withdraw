@@ -6,36 +6,30 @@
   {
     public int[] Withdraw(int n)
     {
-      int[] notes = [100, 50, 20];
-      int[] result = new int[3];
-      for (int i = 0; i < notes.Length; i++)
+      //coding and coding..
+      int[] res = new int[3] { 0, 0, 0 };
+
+      while (n != 0)
       {
-        // handle x60 and x80
-        if (i == 1 && n % notes[2] == 0)
+        if (n % 100 == 0)
         {
-          result[i] = 0;
+          res[0] = n / 100;
+          n = n % 100;
           continue;
         }
 
-        // handle x10 and x30
-        if (i == 1 && (n % notes[i] == 10 || n % notes[i] == 30))
+        if (n % 50 == 0)
         {
-          result[i] = 1;
-          n -= notes[i];
+          res[1]++;
+          n = n - 50;
           continue;
         }
 
-        result[i] = n / notes[i];
-        n %= notes[i];
-
-        // handle x10 and x30
-        if (i == 0 && (n % notes[i + 1] == 10 || n % notes[i + 1] == 30) && n % notes[i] != 60 && n % notes[i] != 80)
-        {
-          result[i]--;
-          n += notes[i];
-        }
+        res[2]++;
+        n = n - 20;
       }
-      return result;
+
+      return res;
     }
   }
 }
